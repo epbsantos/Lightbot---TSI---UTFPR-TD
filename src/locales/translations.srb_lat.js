@@ -8,6 +8,7 @@ export const LIGHTBOT_TRANSLATIONS_SRB_LAT = {
   "welcomeScreen": {
     "sound": "Zvuk",
     "theme": "Tema",
+    "skin": "Izgled robota",
     "start": "Započni igru",
     "toggleAudio": "Uključi/isključi zvuk",
     "help": "Pomoć",
@@ -165,7 +166,8 @@ export const LIGHTBOT_TRANSLATIONS_SRB_LAT = {
     "placeholder": "Ovde prevuci svoje instrukcije"
   },
   "program": {
-    "title": "Program"
+    "title": "Program",
+    "clearAll": "Obriši sve"
   },
   "dialogs": {
     "levelComplete": {

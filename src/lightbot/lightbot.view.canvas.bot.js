@@ -1,4 +1,6 @@
 // Bot rendering "view" extension: sprite loading, animation state machine, and drawing.
+import { getBotSkinFilter } from "./lightbot.theme.botskin.js";
+
 export function extendBotView(params) {
   if (!params) throw new Error("extendBotView: missing params");
   var app = params.app;
@@ -131,8 +133,19 @@ export function extendBotView(params) {
     var dX = p.x - animation.width / 2; // center image horizontally
     var dY = p.y - animation.height;
 
+    // the selected skin tints the sprite through the canvas filter; "none" leaves the context untouched
+    var skinFilter = getBotSkinFilter();
+    var previousFilter = app.ctx.filter || "none";
+    if (skinFilter !== "none") {
+      app.ctx.filter = skinFilter;
+    }
+
     // round dX and dY down to avoid anti-aliasing when drawing the sprite
     app.ctx.drawImage(image, srcX, srcY, animation.width, animation.height, Math.floor(dX), Math.floor(dY), animation.width, animation.height);
+
+    if (skinFilter !== "none") {
+      app.ctx.filter = previousFilter;
+    }
   }
 
   function setAnimation(a) {

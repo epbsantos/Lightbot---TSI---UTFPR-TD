@@ -8,6 +8,7 @@ export const LIGHTBOT_TRANSLATIONS_SRB_CIR = {
   "welcomeScreen": {
     "sound": "Звук",
     "theme": "Тема",
+    "skin": "Изглед робота",
     "start": "Почни игру",
     "toggleAudio": "Укључи/искључи звук",
     "help": "Помоћ",
@@ -165,7 +166,8 @@ export const LIGHTBOT_TRANSLATIONS_SRB_CIR = {
     "placeholder": "Спусти инструкције овде"
   },
   "program": {
-    "title": "Програм"
+    "title": "Програм",
+    "clearAll": "Обриши све"
   },
   "dialogs": {
     "levelComplete": {
