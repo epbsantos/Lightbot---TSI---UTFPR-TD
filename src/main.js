@@ -1,6 +1,7 @@
 // Vite entry point: create the app instance, initialize UI/i18n/history, then start the canvas render loop.
 import "./styles/main.css";
 import { initThemeBackground } from "./lightbot/lightbot.theme.background.js";
+import { initBotSkinSelect } from "./lightbot/lightbot.theme.botskin.js";
 
 // Styles are in place now; reveal the page (see the inline style in index.html).
 document.documentElement.classList.add("lb-ready");
@@ -33,6 +34,7 @@ async function boot() {
   // `createApp()` is the composition root: it wires together all models + UI + rendering extensions.
   var app = createApp();
   themeChange(false);
+  initBotSkinSelect();
 
   // Hook up DOM elements and event handlers once the document is ready.
   if (app.ui && app.ui.media && typeof app.ui.media.init === "function") app.ui.media.init();

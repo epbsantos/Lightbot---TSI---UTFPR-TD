@@ -56,3 +56,14 @@ export function setBotSkin(id) {
 export function getBotSkinFilter() {
   return BOT_SKINS[getBotSkin()].filter;
 }
+
+// Liga o <select id="skinSelect"> da tela inicial à skin salva e grava a escolha ao mudar.
+export function initBotSkinSelect(doc = globalThis.document) {
+  const select = doc ? doc.getElementById("skinSelect") : null;
+  if (!select) return null;
+  select.value = getBotSkin();
+  select.addEventListener("change", () => {
+    select.value = setBotSkin(select.value);
+  });
+  return select;
+}
