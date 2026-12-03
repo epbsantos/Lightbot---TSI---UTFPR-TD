@@ -7,6 +7,7 @@ export const LIGHTBOT_TRANSLATIONS_ES = {
   "welcomeScreen": {
     "sound": "Sonido",
     "theme": "Tema",
+    "skin": "Aspecto del robot",
     "start": "Iniciar juego",
     "toggleAudio": "Activar/desactivar audio",
     "help": "Ayuda",
