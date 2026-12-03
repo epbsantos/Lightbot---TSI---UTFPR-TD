@@ -166,7 +166,8 @@ export const LIGHTBOT_TRANSLATIONS_SRB_LAT = {
     "placeholder": "Ovde prevuci svoje instrukcije"
   },
   "program": {
-    "title": "Program"
+    "title": "Program",
+    "clearAll": "Obriši sve"
   },
   "dialogs": {
     "levelComplete": {

@@ -166,7 +166,8 @@ export const LIGHTBOT_TRANSLATIONS_SRB_CIR = {
     "placeholder": "Спусти инструкције овде"
   },
   "program": {
-    "title": "Програм"
+    "title": "Програм",
+    "clearAll": "Обриши све"
   },
   "dialogs": {
     "levelComplete": {
