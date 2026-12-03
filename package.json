@@ -14,7 +14,8 @@
     "build:web": "vite build --outDir dist-web",
     "preview": "vite preview",
     "clean": "rimraf dist dist-web",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --test"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.4",
