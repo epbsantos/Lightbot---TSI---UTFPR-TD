@@ -1,9 +1,10 @@
-// Skins do LightBot: variações de cor do robô aplicadas por filtro de canvas.
+// Skins do LightBot: variações de cor (filtro de canvas) e spritesheets alternativos do robô.
 // A skin escolhida é guardada no localStorage para persistir entre sessões.
 
 const STORAGE_KEY = "lightbot.botSkin";
 
 export const DEFAULT_BOT_SKIN = "classic";
+export const DEFAULT_BOT_SPRITE = "img/sprites.png";
 
 export const BOT_SKINS = Object.freeze({
   classic: { label: "Classic", filter: "none" },
@@ -13,6 +14,8 @@ export const BOT_SKINS = Object.freeze({
   rose: { label: "Rose", filter: "hue-rotate(300deg)" },
   golden: { label: "Golden", filter: "sepia(1) saturate(2)" },
   shadow: { label: "Shadow", filter: "grayscale(1) brightness(0.8)" },
+  og: { label: "OG skin", filter: "none", sprite: "img/skins/skin-custom.png" },
+  original: { label: "Original", filter: "none", sprite: "img/skins/skin-classic.png" },
 });
 
 let currentSkin = DEFAULT_BOT_SKIN;
@@ -57,13 +60,26 @@ export function getBotSkinFilter() {
   return BOT_SKINS[getBotSkin()].filter;
 }
 
-// Liga o <select id="skinSelect"> da tela inicial à skin salva e grava a escolha ao mudar.
+export function getBotSkinSprite() {
+  return BOT_SKINS[getBotSkin()].sprite || DEFAULT_BOT_SPRITE;
+}
+
+function updateBotSkinPreview(preview) {
+  if (!preview || !preview.style) return;
+  preview.style.backgroundImage = `url("${getBotSkinSprite()}")`;
+  preview.style.filter = getBotSkinFilter();
+}
+
+// Liga o <select id="skinSelect"> da tela inicial à skin salva, atualiza a prévia e grava a escolha ao mudar.
 export function initBotSkinSelect(doc = globalThis.document) {
   const select = doc ? doc.getElementById("skinSelect") : null;
   if (!select) return null;
+  const preview = doc ? doc.getElementById("skinPreview") : null;
   select.value = getBotSkin();
+  updateBotSkinPreview(preview);
   select.addEventListener("change", () => {
     select.value = setBotSkin(select.value);
+    updateBotSkinPreview(preview);
   });
   return select;
 }

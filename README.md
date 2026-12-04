@@ -31,14 +31,13 @@ introductory courses on algorithms, control flow, and problem decomposition.
 Na tela inicial, ao lado do idioma e do tema, existe um seletor de **skin do robô**.
 A skin muda apenas a cor do LightBot e é lembrada no navegador (`localStorage`).
 
-Skins disponíveis: `classic` (padrão), `ocean`, `forest`, `violet`, `rose`, `golden` e `shadow`.
+Skins disponíveis: `classic` (padrão), `ocean`, `forest`, `violet`, `rose`, `golden`, `shadow`, `og` (*OG skin*) e `original`.
 
 Como funciona e como adicionar uma nova skin:
 
 1. As skins ficam em `src/lightbot/lightbot.theme.botskin.js`, no objeto `BOT_SKINS`.
-   Cada skin tem um `label` e um `filter` (filtro de canvas do CSS, como `hue-rotate(150deg)`).
-2. O desenho do robô (`src/lightbot/lightbot.view.canvas.bot.js`) aplica o filtro da skin atual
-   ao sprite e depois restaura o filtro anterior.
+   Cada skin tem um `label`, um `filter` (filtro de canvas do CSS, como `hue-rotate(150deg)`) e, opcionalmente, um `sprite` (caminho de um spritesheet alternativo em `public/img/skins/`).
+2. O desenho do robô (`src/lightbot/lightbot.view.canvas.bot.js`) troca o spritesheet quando necessário, aplica o filtro da skin atual ao sprite e depois restaura o filtro anterior.
 3. Adicione também uma `<option>` com o mesmo `value` e `label` no `<select id="skinSelect">` do
    `index.html`. O teste `tests/botskin.test.mjs` falha se o seletor e o módulo ficarem diferentes.
 
