@@ -116,15 +116,20 @@
             <option value="winter">winter</option>
           </select>
           <label for="skinSelect" class="sr-only" data-i18n="welcomeScreen.skin"></label>
-          <select id="skinSelect" data-i18n-title="welcomeScreen.skin" title="Robot skin" class="welcome-select">
-            <option value="classic">Classic</option>
-            <option value="ocean">Ocean</option>
-            <option value="forest">Forest</option>
-            <option value="violet">Violet</option>
-            <option value="rose">Rose</option>
-            <option value="golden">Golden</option>
-            <option value="shadow">Shadow</option>
-          </select>
+          <span class="welcome-skin-control">
+            <span id="skinPreview" class="welcome-skin-preview" aria-hidden="true"></span>
+            <select id="skinSelect" data-i18n-title="welcomeScreen.skin" title="Robot skin" class="welcome-select">
+              <option value="classic">Classic</option>
+              <option value="ocean">Ocean</option>
+              <option value="forest">Forest</option>
+              <option value="violet">Violet</option>
+              <option value="rose">Rose</option>
+              <option value="golden">Golden</option>
+              <option value="shadow">Shadow</option>
+              <option value="og">OG skin</option>
+              <option value="original">Original</option>
+            </select>
+          </span>
         </div>
       </div>
       <div id="credits" class="welcome-credits">

@@ -13,8 +13,10 @@ import { createBotAnimations } from '../src/lightbot/lightbot.view.canvas.bot.an
 import {
   BOT_SKINS,
   DEFAULT_BOT_SKIN,
+  DEFAULT_BOT_SPRITE,
   getBotSkin,
   getBotSkinFilter,
+  getBotSkinSprite,
   initBotSkinSelect,
   isValidBotSkin,
   setBotSkin,
@@ -77,20 +79,27 @@ test('the welcome screen offers exactly the skins defined in the module', () => 
   assert.deepEqual(options, Object.entries(BOT_SKINS).map(([id, skin]) => [id, skin.label]));
 });
 
-test('initBotSkinSelect shows the current skin and saves changes', t => {
+test('initBotSkinSelect shows the current skin, updates the preview, and saves changes', t => {
   const store = withStorage(t);
   setBotSkin('forest');
   const select = { value: '', handlers: {}, addEventListener(name, callback) { this.handlers[name] = callback; } };
-  const doc = { getElementById: id => (id === 'skinSelect' ? select : null) };
+  const preview = { style: { backgroundImage: '', filter: '' } };
+  const doc = { getElementById: id => (id === 'skinSelect' ? select : id === 'skinPreview' ? preview : null) };
   assert.equal(initBotSkinSelect(doc), select);
   assert.equal(select.value, 'forest');
-  select.value = 'golden';
+  assert.equal(preview.style.backgroundImage, `url("${DEFAULT_BOT_SPRITE}")`);
+  assert.equal(preview.style.filter, BOT_SKINS.forest.filter);
+  select.value = 'og';
   select.handlers.change();
-  assert.equal(getBotSkin(), 'golden');
-  assert.equal(store.get('lightbot.botSkin'), 'golden');
+  assert.equal(getBotSkin(), 'og');
+  assert.equal(store.get('lightbot.botSkin'), 'og');
+  assert.equal(preview.style.backgroundImage, `url("${BOT_SKINS.og.sprite}")`);
+  assert.equal(preview.style.filter, 'none');
   select.value = 'unknown';
   select.handlers.change();
   assert.equal(select.value, DEFAULT_BOT_SKIN);
+  assert.equal(preview.style.backgroundImage, `url("${DEFAULT_BOT_SPRITE}")`);
+  assert.equal(preview.style.filter, 'none');
   assert.equal(initBotSkinSelect({ getElementById: () => null }), null);
 });
 
@@ -118,4 +127,37 @@ test('the bot is drawn with the selected skin filter and the previous filter is 
   bot.draw();
   assert.deepEqual(filters, ['none', BOT_SKINS.violet.filter, 'none']);
   assert.equal(ctx.filter, 'none');
+});
+
+test('custom spritesheet skins update the drawn image source and restore default sprite', t => {
+  withStorage(t);
+  const previousImage = globalThis.Image;
+  globalThis.Image = class {};
+  t.after(() => { if (previousImage) globalThis.Image = previousImage; else delete globalThis.Image; });
+  const Box = createBox();
+  const LightBox = createLightBox({ Box });
+  const instructions = createBotInstructions();
+  let map;
+  const bot = createBot({ directions: createDirections(), getMap: () => map, instructions, LightBox });
+  map = createMap({ bot, Box, LightBox });
+  map.loadMap(0);
+  const sources = [];
+  const ctx = { filter: 'none', drawImage(img) { sources.push(img.src); } };
+  const app = { speedMultiplier: 1, projection: { project: (x, y, z) => ({ x: x - z, y: -y - z }) }, ctx };
+  extendBoxView({ bot, map, instructions, Box, LightBox, app });
+  extendBotView({ app, bot, map, animations: createBotAnimations(), instructions });
+  bot.draw();
+  setBotSkin('og');
+  bot.draw();
+  setBotSkin('original');
+  bot.draw();
+  setBotSkin('classic');
+  bot.draw();
+  assert.deepEqual(sources, [
+    DEFAULT_BOT_SPRITE,
+    BOT_SKINS.og.sprite,
+    BOT_SKINS.original.sprite,
+    DEFAULT_BOT_SPRITE,
+  ]);
+  assert.equal(getBotSkinSprite(), DEFAULT_BOT_SPRITE);
 });

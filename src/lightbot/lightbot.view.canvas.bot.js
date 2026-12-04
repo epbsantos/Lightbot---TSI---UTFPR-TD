@@ -1,5 +1,5 @@
 // Bot rendering "view" extension: sprite loading, animation state machine, and drawing.
-import { getBotSkinFilter } from "./lightbot.theme.botskin.js";
+import { getBotSkinFilter, getBotSkinSprite } from "./lightbot.theme.botskin.js";
 
 export function extendBotView(params) {
   if (!params) throw new Error("extendBotView: missing params");
@@ -18,8 +18,9 @@ export function extendBotView(params) {
   var readyForNextInstruction = true;
 
   // bot sprites
+  var currentSpriteSrc = getBotSkinSprite();
   var image = new Image();
-  image.src = 'img/sprites.png';
+  image.src = currentSpriteSrc;
 
   // bot animation
   var currentStep = 0; // elapsed animation time at normal speed, independent of render frames
@@ -132,6 +133,13 @@ export function extendBotView(params) {
     var srcY = this.direction * animation.height;
     var dX = p.x - animation.width / 2; // center image horizontally
     var dY = p.y - animation.height;
+
+    // swap spritesheet if the selected skin uses a custom sprite image
+    var skinSprite = getBotSkinSprite();
+    if (skinSprite !== currentSpriteSrc) {
+      currentSpriteSrc = skinSprite;
+      image.src = skinSprite;
+    }
 
     // the selected skin tints the sprite through the canvas filter; "none" leaves the context untouched
     var skinFilter = getBotSkinFilter();
