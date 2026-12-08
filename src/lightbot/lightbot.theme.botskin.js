@@ -14,6 +14,8 @@ export const BOT_SKINS = Object.freeze({
   rose: { label: "Rose", filter: "hue-rotate(300deg)" },
   golden: { label: "Golden", filter: "sepia(1) saturate(2)" },
   shadow: { label: "Shadow", filter: "grayscale(1) brightness(0.8)" },
+  sunset: { label: "Sunset", filter: "hue-rotate(330deg) saturate(1.3)" },
+  candy: { label: "Candy", filter: "hue-rotate(320deg) saturate(1.6) brightness(1.1)" },
   og: { label: "OG skin", filter: "none", sprite: "img/skins/skin-custom.png" },
   original: { label: "Original", filter: "none", sprite: "img/skins/skin-classic.png" },
 });
