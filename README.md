@@ -164,6 +164,39 @@ Teachers are free to:
 
 ---
 
+## Guia rápido para novas turmas
+
+### Estrutura do projeto
+
+- `src/`: código-fonte do jogo (lógica, telas, temas, traduções)
+- `src/locales/`: arquivos de tradução (`translations.en.js`, `translations.de.js`, `translations.fr.js` etc.)
+- `src/lightbot/`: módulos do jogo, como o tema e as skins do robô
+- `public/`: imagens, sprites e outros arquivos estáticos
+- `tests/`: testes automáticos, executados com `npm test`
+- `index.html`: página principal, com as telas e os seletores de idioma, tema e skin
+
+### Como rodar no Windows
+
+1. Instale o nvm-windows e rode `nvm install 26.12.1` e `nvm use 26.12.1`
+2. Rode `npm ci` para instalar as dependências
+3. Rode `npm run dev` e abra o endereço mostrado no terminal
+4. Rode `npm test` antes de enviar qualquer alteração
+5. Rode `npm run lint` para conferir o estilo do código
+
+### Como enviar uma contribuição
+
+1. Crie uma branch: `git checkout -b feat/nome-da-alteracao`
+2. Faça o commit: `git commit -m "docs: descreve a alteração"`
+3. Envie com `git push origin feat/nome-da-alteracao`
+4. Abra um Pull Request no GitHub descrevendo o que mudou
+
+### Dicas
+
+- Combine com o grupo quem fará cada item da lista de ideias, para evitar trabalho duplicado
+- Ao adicionar uma skin, o seletor no `index.html` e o objeto `BOT_SKINS` precisam ter os mesmos valores
+
+---
+
 ## License
 
 This project is released under the **MIT License**.  
