@@ -23,6 +23,7 @@ introductory courses on algorithms, control flow, and problem decomposition.
 - Melhorar os temas -> Atribuído ao dev Felipe Garcia - Feito✅
 - Novos personages -> Skins de cor do LightBot (Luiz Gustavo) - Feito✅
 - Novas sons
+- Guia rápido no README (Priscila Yukie) - Feito✅
 
 ---
 
